@@ -19,4 +19,4 @@ export const projectCards: ProjectCard[] = [
 ];
 
 // Portafolio AI: reels e imágenes para clientes. Pega el enlace cuando lo tengas.
-export const AI_PORTFOLIO_URL: string | null = null;
+export const AI_PORTFOLIO_URL: string | null = "https://drive.google.com/drive/folders/19TibO_UoGbkWQPN1D0Ai_RG0CsBsB-1E?usp=sharing";
