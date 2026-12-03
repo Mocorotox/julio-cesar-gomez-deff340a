@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { projectCards, DRIVE_FOLDER, AI_PORTFOLIO_URL } from "@/data/projects";
 import {
   Mail, Phone, Download, Linkedin, Globe, MapPin, ChevronDown, Sparkles,
   Search, Bot, PenTool, Palette, GraduationCap, Briefcase,
   TrendingUp, Zap, Brain, Target, BarChart3, Menu, X,
-  Award, ExternalLink, Rocket, LineChart, ShieldCheck,
+  Award, ExternalLink, Film, Image as ImageIcon, Rocket, LineChart, ShieldCheck,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -443,6 +444,63 @@ function Index() {
               {lang === "es" ? "Ver carpeta de proyectos" : "Open projects folder"} →
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* PROYECTOS CON MÉTRICAS */}
+      <section id="proyectos" className="px-4 md:px-8 pb-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {projectCards.map((p) => {
+              const stats = [
+                p.budget && { k: lang === "es" ? "Presupuesto" : "Budget", v: p.budget },
+                p.ctr && { k: "CTR", v: p.ctr },
+              ].filter(Boolean) as { k: string; v: string }[];
+              return (
+                <div key={p.brand} className="glass rounded-2xl p-6 shadow-elevated hover:-translate-y-1 hover:shadow-glow transition-smooth flex flex-col">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-primary">{p.platform}</p>
+                  <h3 className="font-display text-lg font-bold mt-2">{p.brand}</h3>
+                  {p.period && <p className="text-xs text-muted-foreground mt-1">{p.period}</p>}
+                  {stats.length > 0 && (
+                    <div className="grid grid-cols-2 gap-3 mt-4">
+                      {stats.map((s) => (
+                        <div key={s.k} className="rounded-xl bg-surface/60 p-3">
+                          <p className="text-[11px] text-muted-foreground">{s.k}</p>
+                          <p className="font-display font-bold text-gradient">{s.v}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {p.results.length > 0 && (
+                    <ul className="mt-4 space-y-1 text-sm text-muted-foreground">
+                      {p.results.map((r) => <li key={r}>↳ {r}</li>)}
+                    </ul>
+                  )}
+                  <a href={DRIVE_FOLDER} target="_blank" rel="noopener noreferrer" className="mt-auto pt-5 text-sm text-primary inline-flex items-center gap-1 hover:underline">
+                    {lang === "es" ? "Ver datos en la carpeta" : "See data in folder"} <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* PORTAFOLIO AI */}
+      <section id="ai" className="px-4 md:px-8 py-20">
+        <div className="max-w-4xl mx-auto glass-strong rounded-3xl p-8 md:p-12 shadow-elevated text-center">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary mb-4">{lang === "es" ? "Nuevo" : "New"} · AI</p>
+          <h2 className="font-display text-3xl md:text-4xl font-extrabold text-gradient-light mb-4">{lang === "es" ? "Portafolio de contenido con IA" : "AI content portfolio"}</h2>
+          <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">{lang === "es" ? "Reels e imágenes creados con inteligencia artificial para otros clientes." : "Reels and images created with artificial intelligence for other clients."}</p>
+          <div className="flex justify-center gap-4 mb-8">
+            <span className="glass rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-sm"><Film className="w-4 h-4 text-primary" /> Reels</span>
+            <span className="glass rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-sm"><ImageIcon className="w-4 h-4 text-primary" /> {lang === "es" ? "Imágenes" : "Images"}</span>
+          </div>
+          {AI_PORTFOLIO_URL && (
+            <a href={AI_PORTFOLIO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-3.5 font-semibold shadow-glow hover:scale-105 transition-smooth">
+              {lang === "es" ? "Ver portafolio AI" : "View AI portfolio"} →
+            </a>
+          )}
         </div>
       </section>
 
