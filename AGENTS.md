@@ -1,0 +1,2 @@
+- Case-study drafting uses @lovable.dev/ai-gateway (openai/gpt-6-astra, Responses stream) from src/lib/case-study.server.ts; the prompt forbids invented numbers and marks gaps as [DATO FALTANTE]. Why: user requires no fabricated metrics.
+- /casos is an unlinked, noindex tool page; drafts are not stored. Why: kept simple, no backend yet.
